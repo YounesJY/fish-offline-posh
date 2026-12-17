@@ -59,6 +59,16 @@ count=$(fish_cmd --list | wc -l | tr -d ' ')
 [ "$count" -eq "$expected" ] || fail "expected $expected themes, got $count"
 pass "$count local themes listed"
 
+rendered=0
+for theme in "$REPO_DIR"/themes/*.omp.*; do
+    [ -e "$theme" ] || continue
+    if [ -n "$(COLUMNS=100 oh-my-posh print primary --config "$theme" --shell fish 2>/dev/null)" ]; then
+        rendered=$((rendered + 1))
+    fi
+done
+[ "$rendered" -eq "$expected" ] || fail "only $rendered of $expected themes rendered a preview"
+pass "$rendered themes render a preview"
+
 current=$(fish_cmd --current)
 [ -n "$current" ] && [ -f "$XDG_DATA_HOME/fish-offline-posh/themes/$current" ] \
     || fail "default theme is missing or does not exist: $current"

@@ -200,10 +200,11 @@ Common causes:
 Before tagging a release, run the local test and the full matrix, then confirm
 by hand in the interactive sandbox:
 
-- `chooseOhMyPosh` opens the picker
-- the preview renders a prompt for each theme
-- arrowing changes the preview colors and right alignment
+- `chooseOhMyPosh` opens the full-screen picker
+- the preview pane shows the highlighted theme in color
+- arrowing changes the preview prompt and its right alignment
 - `ctrl-/` toggles the preview pane
+- `Enter` applies the highlighted theme; `Esc` cancels without changing it
 - selecting a theme repaints the current prompt
 - `exec fish` starts with the selected theme
 - `--reset` returns to Oh My Posh's built-in prompt

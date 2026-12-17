@@ -160,9 +160,11 @@ function chooseOhMyPosh --description "List local Oh My Posh themes, apply one n
             --ansi \
             --delimiter=/ --with-nth=-1 \
             --prompt='Oh My Posh theme > ' \
-            --height=60% --border --reverse \
+            --height=100% --border --reverse \
+            --header='↑↓ preview   enter apply   ctrl-/ toggle preview   esc cancel' \
+            --preview-label=' Live preview ' \
             --preview='oh-my-posh print primary --config {} --shell fish 2>/dev/null' \
-            --preview-window='down:6:wrap')
+            --preview-window='down,40%,border-top,wrap')
 
         if test -z "$selection"
             echo "No theme selected."

@@ -75,10 +75,12 @@ chooseOhMyPosh --set agnoster  # apply and save without the picker
 chooseOhMyPosh --reset         # forget the saved theme, use OMP's default
 ```
 
-The picker searches only local files, so it works with no network. The preview
-runs `oh-my-posh print primary --config <absolute path>` and keeps the theme's
-real colors and right-aligned layout. Arrow through themes to see each prompt
-change; `ctrl-/` toggles the preview pane.
+The picker searches only local files, so it works with no network. It opens
+full screen: the theme list and search are on top, and the bottom 40% is a
+live preview of the highlighted theme. The preview runs `oh-my-posh print
+primary --config <absolute path>` and keeps the theme's real colors and
+right-aligned layout. Arrow through the list to see each prompt before
+applying it; `Ctrl-/` toggles the preview and `Esc` cancels.
 
 ## Custom themes
 
