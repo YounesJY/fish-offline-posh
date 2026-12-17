@@ -203,7 +203,7 @@ by hand in the interactive sandbox:
 - `chooseOhMyPosh` opens the full-screen picker
 - the preview pane shows the highlighted theme in color
 - arrowing changes the preview prompt and its right alignment
-- `ctrl-/` toggles the preview pane
+- `alt-p` toggles the preview pane (`ctrl-/` also works where the terminal sends it)
 - `Enter` applies the highlighted theme; `Esc` cancels without changing it
 - selecting a theme repaints the current prompt
 - `exec fish` starts with the selected theme

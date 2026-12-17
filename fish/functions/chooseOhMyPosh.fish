@@ -161,7 +161,8 @@ function chooseOhMyPosh --description "List local Oh My Posh themes, apply one n
             --delimiter=/ --with-nth=-1 \
             --prompt='Oh My Posh theme > ' \
             --height=100% --border --reverse \
-            --header='↑↓ preview   enter apply   ctrl-/ toggle preview   esc cancel' \
+            --header='↑↓ preview   enter apply   alt-p toggle preview   esc cancel' \
+            --bind 'alt-p:toggle-preview,ctrl-/:toggle-preview' \
             --preview-label=' Live preview ' \
             --preview='oh-my-posh print primary --config {} --shell fish 2>/dev/null' \
             --preview-window='down,40%,border-top,wrap')

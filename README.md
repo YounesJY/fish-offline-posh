@@ -80,7 +80,8 @@ full screen: the theme list and search are on top, and the bottom 40% is a
 live preview of the highlighted theme. The preview runs `oh-my-posh print
 primary --config <absolute path>` and keeps the theme's real colors and
 right-aligned layout. Arrow through the list to see each prompt before
-applying it; `Ctrl-/` toggles the preview and `Esc` cancels.
+applying it; `Alt-p` toggles the preview and `Esc` cancels. `Ctrl-/` also works
+in terminals that send it.
 
 ## Custom themes
 
