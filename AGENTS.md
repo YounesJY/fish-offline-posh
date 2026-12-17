@@ -93,6 +93,11 @@ These prevent failures that are easy to miss in review.
   noise, not failures.
 - **Bare theme names.** See invariant 1. Both `--set` and the conf.d must
   resolve a path first.
+- **`POSH_SESSION_ID` overrides `--config`.** Inside a shell that Oh My Posh
+  initialised, `oh-my-posh print primary --config <other theme>` ignores the
+  flag and renders the active session's theme. The picker preview unsets
+  `POSH_SESSION_ID`, `POSH_CONFIG`, and `POSH_THEME` so each preview reflects
+  its file. `tests/local-test.sh` checks that two themes render differently.
 
 ## Commands
 

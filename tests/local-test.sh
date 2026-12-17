@@ -33,6 +33,13 @@ fish_cmd() {
     fish --no-config -c 'source $argv[1]; chooseOhMyPosh $argv[2..-1]' "$FISH_FUNC" "$@"
 }
 
+# POSH_SESSION_ID makes Oh My Posh render the active shell's theme and ignore
+# --config, so the picker preview unsets it. Mirror that here.
+preview_cmd() {
+    env -u POSH_SESSION_ID -u POSH_CONFIG -u POSH_THEME COLUMNS=100 \
+        oh-my-posh print primary --config "$1" --shell fish 2>/dev/null
+}
+
 command -v fish >/dev/null 2>&1 || fail "fish is required"
 command -v oh-my-posh >/dev/null 2>&1 \
     || fail "oh-my-posh must already be on PATH (this test never downloads it)"
@@ -62,12 +69,18 @@ pass "$count local themes listed"
 rendered=0
 for theme in "$REPO_DIR"/themes/*.omp.*; do
     [ -e "$theme" ] || continue
-    if [ -n "$(COLUMNS=100 oh-my-posh print primary --config "$theme" --shell fish 2>/dev/null)" ]; then
+    if [ -n "$(preview_cmd "$theme")" ]; then
         rendered=$((rendered + 1))
     fi
 done
 [ "$rendered" -eq "$expected" ] || fail "only $rendered of $expected themes rendered a preview"
 pass "$rendered themes render a preview"
+
+first_preview=$(preview_cmd "$REPO_DIR/themes/agnoster.omp.json")
+second_preview=$(preview_cmd "$REPO_DIR/themes/ys.omp.json")
+[ "$first_preview" != "$second_preview" ] \
+    || fail "preview ignores the selected theme (check POSH_SESSION_ID handling)"
+pass "preview changes with the selected theme"
 
 current=$(fish_cmd --current)
 [ -n "$current" ] && [ -f "$XDG_DATA_HOME/fish-offline-posh/themes/$current" ] \

@@ -164,7 +164,7 @@ function chooseOhMyPosh --description "List local Oh My Posh themes, apply one n
             --header='↑↓ preview   enter apply   alt-p toggle preview   esc cancel' \
             --bind 'alt-p:toggle-preview,ctrl-/:toggle-preview' \
             --preview-label=' Live preview ' \
-            --preview='oh-my-posh print primary --config {} --shell fish 2>/dev/null' \
+            --preview='env -u POSH_SESSION_ID -u POSH_CONFIG -u POSH_THEME oh-my-posh print primary --config {} --shell fish 2>/dev/null' \
             --preview-window='down,40%,border-top,wrap')
 
         if test -z "$selection"
