@@ -76,7 +76,9 @@ chooseOhMyPosh --reset         # forget the saved theme, use OMP's default
 ```
 
 The picker searches only local files, so it works with no network. The preview
-runs `oh-my-posh print primary --config <absolute path>`.
+runs `oh-my-posh print primary --config <absolute path>` and keeps the theme's
+real colors and right-aligned layout. Arrow through themes to see each prompt
+change; `ctrl-/` toggles the preview pane.
 
 ## Custom themes
 

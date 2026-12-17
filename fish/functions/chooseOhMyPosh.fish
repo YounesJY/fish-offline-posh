@@ -157,11 +157,12 @@ function chooseOhMyPosh --description "List local Oh My Posh themes, apply one n
     if command -sq fzf
         # Show only the file name (last path component), preview the prompt.
         set -l selection (printf '%s\n' $themes | fzf \
+            --ansi \
             --delimiter=/ --with-nth=-1 \
             --prompt='Oh My Posh theme > ' \
             --height=60% --border --reverse \
-            --preview='oh-my-posh print primary --plain --config {} --shell fish 2>/dev/null' \
-            --preview-window='down:3:wrap')
+            --preview='oh-my-posh print primary --config {} --shell fish 2>/dev/null' \
+            --preview-window='down:6:wrap')
 
         if test -z "$selection"
             echo "No theme selected."

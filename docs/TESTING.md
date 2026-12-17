@@ -202,6 +202,8 @@ by hand in the interactive sandbox:
 
 - `chooseOhMyPosh` opens the picker
 - the preview renders a prompt for each theme
+- arrowing changes the preview colors and right alignment
+- `ctrl-/` toggles the preview pane
 - selecting a theme repaints the current prompt
 - `exec fish` starts with the selected theme
 - `--reset` returns to Oh My Posh's built-in prompt
